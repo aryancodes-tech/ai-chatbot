@@ -1,0 +1,225 @@
+:root {
+  --paper: #f3f6f4;
+  --ink: #17211c;
+  --pine: #173f35;
+  --wash: #e4efe8;
+  --line: #c5d2cb;
+  --muted: #4e6258;
+  --error: #8c2f2f;
+  --column: 40rem;
+  --font: "Bricolage Grotesque", "Avenir Next", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.app {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: min(var(--column), calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 0.25rem;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.model {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.new-chat {
+  background: none;
+  border: 0;
+  color: var(--pine);
+  font: inherit;
+  font-weight: 560;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.new-chat:focus-visible,
+.send:focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: 3px;
+}
+
+.thread {
+  flex: 1;
+  width: min(var(--column), calc(100% - 2.5rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 1rem;
+}
+
+.empty h2 {
+  margin: 16vh 0 0.6rem;
+  font-size: clamp(2.5rem, 7vw, 3.6rem);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.empty p {
+  margin: 0;
+  max-width: 28ch;
+  color: var(--muted);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.turn {
+  margin: 0 0 1.35rem;
+}
+
+.turn p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 66ch;
+}
+
+.who {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-weight: 680;
+}
+
+.turn.user {
+  background: var(--wash);
+  border-left: 3px solid var(--pine);
+  padding: 0.7rem 0.9rem 0.8rem;
+}
+
+.turn.grok p {
+  line-height: 1.6;
+}
+
+.turn.error p {
+  color: var(--error);
+}
+
+.retry {
+  margin-top: 0.45rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pine);
+  font: inherit;
+  font-weight: 560;
+  cursor: pointer;
+}
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  padding: 0.5rem 0 1.15rem;
+}
+
+.composer form {
+  width: min(var(--column), calc(100% - 2.5rem));
+  margin: 0 auto;
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-end;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  background: var(--paper);
+}
+
+.composer form:focus-within {
+  border-color: var(--pine);
+}
+
+textarea {
+  flex: 1;
+  border: 0;
+  resize: none;
+  min-height: 1.5rem;
+  max-height: 9rem;
+  padding: 0.45rem 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.45;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+.send {
+  font: inherit;
+  font-weight: 680;
+  background: var(--pine);
+  color: var(--paper);
+  border: 0;
+  border-radius: 8px;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+}
+
+.send:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media (max-width: 640px) {
+  .empty h2 {
+    margin-top: 8vh;
+  }
+
+  .top,
+  .thread,
+  .composer form {
+    width: min(var(--column), calc(100% - 1.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
