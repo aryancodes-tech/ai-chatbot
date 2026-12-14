@@ -2,6 +2,7 @@ package services
 
 import (
 	"context"
+	"log"
 
 	constants "01-basic-api-calling/contants"
 
@@ -22,6 +23,8 @@ func NewService(client openai.Client) (*Service, error) {
 
 // GenerateReply sends text to the model and returns the reply.
 func (s *Service) GenerateReply(ctx context.Context, text string) (string, error) {
+	log.Println("Request Log: ", text)
+
 	resp, err := s.client.Responses.New(ctx, responses.ResponseNewParams{
 		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String(text)},
 		Model: constants.GrokModel,
@@ -29,6 +32,8 @@ func (s *Service) GenerateReply(ctx context.Context, text string) (string, error
 	if err != nil {
 		return "", err
 	}
+
+	log.Println("Response Log: ", resp)
 
 	return resp.OutputText(), nil
 }
