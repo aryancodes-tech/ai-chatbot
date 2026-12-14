@@ -9,7 +9,7 @@ import (
 )
 
 func LoadEnv() (err error) {
-	if err = godotenv.Load(".env"); err != nil {
+	if err = godotenv.Load(constants.EnvFile); err != nil {
 		return
 	}
 

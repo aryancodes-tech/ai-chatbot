@@ -3,11 +3,10 @@ package main
 import (
 	constants "01-basic-api-calling/contants"
 	"01-basic-api-calling/pkg/env"
-	"context"
+	"01-basic-api-calling/router"
 
 	"github.com/openai/openai-go/v3"
 	"github.com/openai/openai-go/v3/option"
-	"github.com/openai/openai-go/v3/responses"
 )
 
 func main() {
@@ -20,21 +19,17 @@ func main() {
 		panic(err)
 	}
 
-	ctx := context.Background()
 	client := openai.NewClient(
 		option.WithAPIKey(apiKey),
 		option.WithBaseURL(constants.XAIBaseURL),
 	)
 
-	question := "whats my name?"
-
-	resp, err := client.Responses.New(ctx, responses.ResponseNewParams{
-		Input: responses.ResponseNewParamsInputUnion{OfString: openai.String(question)},
-		Model: constants.GrokModel,
-	})
+	r, err := router.New(client)
 	if err != nil {
 		panic(err)
 	}
 
-	println(resp.OutputText())
+	if err := r.Run(constants.ServerAddress); err != nil {
+		panic(err)
+	}
 }
