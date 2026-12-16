@@ -7,6 +7,8 @@ const (
 	XAIBaseURL = "https://api.x.ai/v1"
 	// GrokModel is the Grok model used for chat requests.
 	GrokModel = "grok-4.3"
+	// SystemPrompt is the instruction sent with every chat request.
+	SystemPrompt = "You are Grok, a helpful assistant. Answer clearly and directly."
 	// EnvFile is the dotenv file loaded at startup.
 	EnvFile = ".env"
 	// ServerAddress is the address the chat server listens on.
