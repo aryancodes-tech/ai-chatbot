@@ -1,0 +1,5 @@
+#!/bin/sh
+# Backfills the learning log for commits that skipped the pre-commit hook.
+set -eu
+root=$(git rev-parse --show-toplevel)
+exec "$root/scripts/update-readme.sh" pre-push

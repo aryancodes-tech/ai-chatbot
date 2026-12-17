@@ -1,0 +1,5 @@
+#!/bin/sh
+# Records the staged change in README.md and includes that entry in the commit.
+set -eu
+root=$(git rev-parse --show-toplevel)
+exec "$root/scripts/update-readme.sh" pre-commit
