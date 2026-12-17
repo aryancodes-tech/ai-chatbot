@@ -7,14 +7,14 @@
 package health
 
 import (
-	"01-basic-api-calling/internal/health/services"
+	"01-basic-api-calling/internal/services/health"
 )
 
 // Injectors from wire.go:
 
 // Wire builds the health controller and its service.
 func Wire() (*Controller, error) {
-	service, err := services.NewService()
+	service, err := health.NewService()
 	if err != nil {
 		return nil, err
 	}

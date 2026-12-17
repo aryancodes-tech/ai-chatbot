@@ -7,7 +7,7 @@
 package chat
 
 import (
-	"01-basic-api-calling/internal/chat/services"
+	"01-basic-api-calling/internal/services/chat"
 	"github.com/openai/openai-go/v3"
 )
 
@@ -15,7 +15,7 @@ import (
 
 // Wire builds the chat controller and its dependencies.
 func Wire(client openai.Client) (*Controller, error) {
-	service, err := services.NewService(client)
+	service, err := chat.NewService(client)
 	if err != nil {
 		return nil, err
 	}
